@@ -1,229 +1,194 @@
-/**
-* Template Name: iPortfolio
-* Template URL: https://bootstrapmade.com/iportfolio-bootstrap-portfolio-websites-template/
-* Updated: Jun 29 2024 with Bootstrap v5.3.3
-* Author: BootstrapMade.com
-* License: https://bootstrapmade.com/license/
-*/
-
-(function() {
+(function () {
   "use strict";
 
-  /**
-   * Header toggle
-   */
-  const headerToggleBtn = document.querySelector('.header-toggle');
+  const toggle = document.querySelector(".nav-toggle");
+  const nav = document.getElementById("site-nav");
 
-  function headerToggle() {
-    document.querySelector('#header').classList.toggle('header-show');
-    headerToggleBtn.classList.toggle('bi-list');
-    headerToggleBtn.classList.toggle('bi-x');
-  }
-  headerToggleBtn.addEventListener('click', headerToggle);
+  if (toggle && nav) {
+    toggle.addEventListener("click", function () {
+      const open = nav.classList.toggle("is-open");
+      toggle.setAttribute("aria-expanded", String(open));
+    });
 
-  /**
-   * Hide mobile nav on same-page/hash links
-   */
-  document.querySelectorAll('#navmenu a').forEach(navmenu => {
-    navmenu.addEventListener('click', () => {
-      if (document.querySelector('.header-show')) {
-        headerToggle();
+    nav.addEventListener("click", function (event) {
+      if (event.target.closest("a")) {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
       }
     });
 
-  });
-
-  /**
-   * Toggle mobile nav dropdowns
-   */
-  document.querySelectorAll('.navmenu .toggle-dropdown').forEach(navmenu => {
-    navmenu.addEventListener('click', function(e) {
-      e.preventDefault();
-      this.parentNode.classList.toggle('active');
-      this.parentNode.nextElementSibling.classList.toggle('dropdown-active');
-      e.stopImmediatePropagation();
-    });
-  });
-
-  /**
-   * Preloader
-   */
-  const preloader = document.querySelector('#preloader');
-  if (preloader) {
-    window.addEventListener('load', () => {
-      preloader.remove();
-    });
-  }
-
-  /**
-   * Scroll top button
-   */
-  let scrollTop = document.querySelector('.scroll-top');
-
-  function toggleScrollTop() {
-    if (scrollTop) {
-      window.scrollY > 100 ? scrollTop.classList.add('active') : scrollTop.classList.remove('active');
-    }
-  }
-  scrollTop.addEventListener('click', (e) => {
-    e.preventDefault();
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  });
-
-  window.addEventListener('load', toggleScrollTop);
-  document.addEventListener('scroll', toggleScrollTop);
-
-  /**
-   * Animation on scroll function and init
-   */
-  function aosInit() {
-    AOS.init({
-      duration: 600,
-      easing: 'ease-in-out',
-      once: true,
-      mirror: false
-    });
-  }
-  window.addEventListener('load', aosInit);
-
-  /**
-   * Init typed.js
-   */
-  const selectTyped = document.querySelector('.typed');
-  if (selectTyped) {
-    let typed_strings = selectTyped.getAttribute('data-typed-items');
-    typed_strings = typed_strings.split(',');
-    new Typed('.typed', {
-      strings: typed_strings,
-      loop: true,
-      typeSpeed: 100,
-      backSpeed: 50,
-      backDelay: 2000
-    });
-  }
-
-  /**
-   * Initiate Pure Counter
-   */
-  new PureCounter();
-
-  /**
-   * Animate the skills items on reveal
-   */
-  let skillsAnimation = document.querySelectorAll('.skills-animation');
-  skillsAnimation.forEach((item) => {
-    new Waypoint({
-      element: item,
-      offset: '80%',
-      handler: function(direction) {
-        let progress = item.querySelectorAll('.progress .progress-bar');
-        progress.forEach(el => {
-          el.style.width = el.getAttribute('aria-valuenow') + '%';
-        });
-      }
-    });
-  });
-
-  /**
-   * Initiate glightbox
-   */
-  const glightbox = GLightbox({
-    selector: '.glightbox'
-  });
-
-  /**
-   * Init isotope layout and filters
-   */
-  document.querySelectorAll('.isotope-layout').forEach(function(isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
-
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function() {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
-      });
-    });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function(filters) {
-      filters.addEventListener('click', function() {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
-        });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
-
-  });
-
-  /**
-   * Init swiper sliders
-   */
-  function initSwiper() {
-    document.querySelectorAll(".init-swiper").forEach(function(swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
-
-      if (swiperElement.classList.contains("swiper-tab")) {
-        initSwiperWithCustomPagination(swiperElement, config);
-      } else {
-        new Swiper(swiperElement, config);
+    document.addEventListener("keydown", function (event) {
+      if (event.key === "Escape" && nav.classList.contains("is-open")) {
+        nav.classList.remove("is-open");
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.focus();
       }
     });
   }
 
-  window.addEventListener("load", initSwiper);
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  if (!location.hash) window.scrollTo(0, 0);
 
-  /**
-   * Correct scrolling position upon page load for URLs containing hash links.
-   */
-  window.addEventListener('load', function(e) {
-    if (window.location.hash) {
-      if (document.querySelector(window.location.hash)) {
-        setTimeout(() => {
-          let section = document.querySelector(window.location.hash);
-          let scrollMarginTop = getComputedStyle(section).scrollMarginTop;
-          window.scrollTo({
-            top: section.offsetTop - parseInt(scrollMarginTop),
-            behavior: 'smooth'
-          });
-        }, 100);
-      }
-    }
+  document.addEventListener("click", function (event) {
+    const link = event.target.closest('a[href^="#"]');
+    if (!link) return;
+    setTimeout(function () {
+      history.replaceState(null, "", location.pathname + location.search);
+    }, 0);
   });
 
-  /**
-   * Navmenu Scrollspy
-   */
-  let navmenulinks = document.querySelectorAll('.navmenu a');
-
-  function navmenuScrollspy() {
-    navmenulinks.forEach(navmenulink => {
-      if (!navmenulink.hash) return;
-      let section = document.querySelector(navmenulink.hash);
-      if (!section) return;
-      let position = window.scrollY + 200;
-      if (position >= section.offsetTop && position <= (section.offsetTop + section.offsetHeight)) {
-        document.querySelectorAll('.navmenu a.active').forEach(link => link.classList.remove('active'));
-        navmenulink.classList.add('active');
-      } else {
-        navmenulink.classList.remove('active');
-      }
+  const links = Array.from(document.querySelectorAll(".site-nav a"));
+  const sections = links
+    .map(function (link) {
+      return document.querySelector(link.getAttribute("href"));
     })
-  }
-  window.addEventListener('load', navmenuScrollspy);
-  document.addEventListener('scroll', navmenuScrollspy);
+    .filter(Boolean);
 
+  if ("IntersectionObserver" in window && sections.length) {
+    const observer = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          links.forEach(function (link) {
+            const active = link.getAttribute("href") === "#" + entry.target.id;
+            if (active) {
+              link.setAttribute("aria-current", "true");
+            } else {
+              link.removeAttribute("aria-current");
+            }
+          });
+        });
+      },
+      { rootMargin: "-20% 0px -70% 0px" }
+    );
+    sections.forEach(function (section) {
+      observer.observe(section);
+    });
+  }
+})();
+
+(function () {
+  "use strict";
+
+  const canvas = document.querySelector(".stars");
+  if (!canvas || !canvas.getContext) return;
+
+  const ctx = canvas.getContext("2d");
+  const hero = canvas.parentElement;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const TAU = Math.PI * 2;
+
+  let width = 0;
+  let height = 0;
+  let stars = [];
+  let frame = 0;
+  let running = false;
+  let inView = true;
+
+  function build() {
+    const rect = hero.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    width = rect.width;
+    height = rect.height;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    const count = Math.round((width * height) / (width < 640 ? 7000 : 4500));
+    const tints = ["200, 215, 255", "238, 240, 245", "255, 226, 196"];
+    stars = [];
+    for (let i = 0; i < count; i++) {
+      const mag = Math.pow(Math.random(), 5);
+      let x = Math.random() * width;
+      let y = Math.random() * height;
+      if (i % 3 === 0) {
+        const t = Math.random();
+        const off = (Math.random() + Math.random() + Math.random() - 1.5) * 0.18;
+        x = Math.min(Math.max((t + off * 0.7) * width, 0), width);
+        y = Math.min(Math.max((1 - t + off * 0.7) * height, 0), height);
+      }
+      const dx = (x / width - 0.5) / 0.3;
+      const dy = (y / height - 0.4) / 0.32;
+      const behindText = dx * dx + dy * dy < 1;
+      stars.push({
+        x: x,
+        y: y,
+        r: 0.3 + mag * 0.8,
+        base: (0.25 + mag * 0.7) * (behindText ? 0.5 : 1),
+        glow: mag > 0.5 && !behindText,
+        phase: Math.random() * TAU,
+        speed: Math.random() * 0.0008 + 0.0004,
+        tint: tints[Math.floor(Math.random() * tints.length)]
+      });
+    }
+    draw(performance.now());
+  }
+
+  function draw(now) {
+    ctx.clearRect(0, 0, width, height);
+    const animate = !reduceMotion.matches;
+
+    for (const s of stars) {
+      const shimmer = animate && s.r > 0.6 ? 0.88 + 0.12 * Math.sin(now * s.speed + s.phase) : 1;
+      const x = animate ? (s.x + now * 0.003) % width : s.x;
+      const alpha = s.base * shimmer;
+      if (s.glow) {
+        const g = ctx.createRadialGradient(x, s.y, 0, x, s.y, s.r * 3);
+        g.addColorStop(0, "rgba(" + s.tint + ", " + (alpha * 0.35).toFixed(3) + ")");
+        g.addColorStop(1, "rgba(" + s.tint + ", 0)");
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(x, s.y, s.r * 3, 0, TAU);
+        ctx.fill();
+      }
+      ctx.fillStyle = "rgba(" + s.tint + ", " + alpha.toFixed(3) + ")";
+      ctx.beginPath();
+      ctx.arc(x, s.y, s.r, 0, TAU);
+      ctx.fill();
+    }
+  }
+
+  function loop(now) {
+    if (!running) return;
+    draw(now);
+    frame = requestAnimationFrame(loop);
+  }
+
+  function update() {
+    const shouldRun = inView && !document.hidden && !reduceMotion.matches;
+    if (shouldRun && !running) {
+      running = true;
+      frame = requestAnimationFrame(loop);
+    } else if (!shouldRun && running) {
+      running = false;
+      cancelAnimationFrame(frame);
+    }
+    if (!running) draw(performance.now());
+  }
+
+  let resizeTimer = 0;
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 150);
+    }).observe(hero);
+  } else {
+    window.addEventListener("resize", function () {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 150);
+    });
+  }
+
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(function (entries) {
+      inView = entries[0].isIntersecting;
+      update();
+    }).observe(hero);
+  }
+
+  document.addEventListener("visibilitychange", update);
+  reduceMotion.addEventListener("change", update);
+
+  build();
+  update();
 })();
