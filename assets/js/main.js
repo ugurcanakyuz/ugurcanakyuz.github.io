@@ -360,3 +360,11 @@
   build();
   update();
 })();
+
+(function () {
+  var button = document.getElementById("email-button");
+  if (!button) return;
+  button.addEventListener("click", function () {
+    window.location.href = "mailto:" + button.dataset.u + "@" + button.dataset.d;
+  });
+})();

@@ -404,7 +404,15 @@ a:hover {
   font-weight: 700;
   text-decoration: none;
   border-radius: 6px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
   transition: background-color 0.15s ease-out;
+}
+
+.contact .button {
+  margin: 0 0.25rem var(--space-2);
 }
 
 .button:hover {
@@ -727,6 +735,7 @@ a:hover {
 
 .site-footer p {
   margin: 0;
+  text-align: center;
 }
 
 @media (prefers-reduced-motion: reduce) {
