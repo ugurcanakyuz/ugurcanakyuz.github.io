@@ -26,6 +26,23 @@
     });
   }
 
+  const themeToggle = document.querySelector(".theme-toggle");
+  const root = document.documentElement;
+
+  function syncThemeToggle() {
+    const light = root.dataset.theme === "light";
+    themeToggle.setAttribute("aria-label", light ? "Switch to dark theme" : "Switch to light theme");
+  }
+
+  if (themeToggle) {
+    syncThemeToggle();
+    themeToggle.addEventListener("click", function () {
+      root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
+      try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
+      syncThemeToggle();
+    });
+  }
+
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   if (!location.hash) window.scrollTo(0, 0);
 

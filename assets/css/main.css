@@ -26,6 +26,9 @@
   --accent: #8fa8c8;
   --accent-strong: #b5c7de;
   --on-accent: #0b0f16;
+  --bg-rgb: 11, 15, 22;
+  --button-hover: #fff;
+  --hero-tint: rgba(143, 168, 200, 0.055);
   --font: "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
   --space-1: 0.5rem;
   --space-2: 1rem;
@@ -33,6 +36,21 @@
   --space-4: 2.5rem;
   --space-5: 4rem;
   --header-h: 3.75rem;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f7f8fa;
+  --surface: #fff;
+  --ink: #12161c;
+  --muted: #4b5563;
+  --rule: #dfe3e8;
+  --accent: #2f4a6b;
+  --accent-strong: #1e3550;
+  --on-accent: #fff;
+  --bg-rgb: 247, 248, 250;
+  --button-hover: #1e3550;
+  --hero-tint: rgba(47, 74, 107, 0.06);
 }
 
 *,
@@ -168,8 +186,47 @@ a:hover {
   color: var(--accent-strong);
 }
 
-.nav-toggle:hover {
+.nav-toggle:hover,
+.theme-toggle:hover {
   border-color: var(--muted);
+}
+
+.theme-toggle {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-left: auto;
+  margin-right: var(--space-1);
+  padding: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.theme-toggle svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.theme-toggle .icon-sun {
+  display: none;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-sun {
+  display: block;
+}
+
+:root[data-theme="light"] .theme-toggle .icon-moon,
+:root[data-theme="light"] .stars {
+  display: none;
 }
 
 .nav-toggle {
@@ -233,8 +290,15 @@ a:hover {
     display: none;
   }
 
+  .theme-toggle {
+    order: 3;
+    margin-left: var(--space-3);
+    margin-right: 0;
+  }
+
   .site-nav {
     position: static;
+    margin-left: auto;
     display: block;
     padding: 0;
     background: transparent;
@@ -262,7 +326,7 @@ a:hover {
   overflow: hidden;
   padding: clamp(3.5rem, 10vw, 6.5rem) 0 var(--space-5);
   text-align: center;
-  background: linear-gradient(to bottom right, transparent 32%, rgba(143, 168, 200, 0.055) 50%, transparent 68%);
+  background: linear-gradient(to bottom right, transparent 32%, var(--hero-tint) 50%, transparent 68%);
 }
 
 .stars {
@@ -277,8 +341,8 @@ a:hover {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 55% at 50% 38%, rgba(11, 15, 22, 0.7), transparent 75%),
-    radial-gradient(ellipse 110% 100% at 50% 40%, transparent 55%, rgba(11, 15, 22, 0.85) 100%),
+    radial-gradient(ellipse 60% 55% at 50% 38%, rgba(var(--bg-rgb), 0.7), transparent 75%),
+    radial-gradient(ellipse 110% 100% at 50% 40%, transparent 55%, rgba(var(--bg-rgb), 0.85) 100%),
     linear-gradient(to bottom, transparent 80%, var(--bg));
   pointer-events: none;
 }
@@ -344,7 +408,7 @@ a:hover {
 }
 
 .button:hover {
-  background: #fff;
+  background: var(--button-hover);
   color: var(--on-accent);
 }
 
@@ -365,7 +429,7 @@ a:hover {
   align-content: start;
   gap: 0.25rem;
   padding: var(--space-2);
-  background: rgba(11, 15, 22, 0.55);
+  background: rgba(var(--bg-rgb), 0.55);
   border: 1px solid var(--rule);
   border-radius: 8px;
 }
@@ -676,7 +740,8 @@ a:hover {
 }
 
 @media print {
-  :root {
+  :root,
+  :root[data-theme="light"] {
     --bg: #fff;
     --surface: #fff;
     --ink: #12161c;
